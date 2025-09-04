@@ -1,0 +1,1150 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaxBridge - Blockchain-Powered Cross-Border Tax Credit Settlement</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                borderRadius: {
+                    lg: "var(--radius)",
+                    md: "calc(var(--radius) - 2px)",
+                    sm: "calc(var(--radius) - 4px)",
+                },
+                colors: {
+                    background: "var(--background)",
+                    foreground: "var(--foreground)",
+                    card: {
+                        DEFAULT: "var(--card)",
+                        foreground: "var(--card-foreground)",
+                    },
+                    popover: {
+                        DEFAULT: "var(--popover)",
+                        foreground: "var(--popover-foreground)",
+                    },
+                    primary: {
+                        DEFAULT: "var(--primary)",
+                        foreground: "var(--primary-foreground)",
+                    },
+                    secondary: {
+                        DEFAULT: "var(--secondary)",
+                        foreground: "var(--secondary-foreground)",
+                    },
+                    muted: {
+                        DEFAULT: "var(--muted)",
+                        foreground: "var(--muted-foreground)",
+                    },
+                    accent: {
+                        DEFAULT: "var(--accent)",
+                        foreground: "var(--accent-foreground)",
+                    },
+                    destructive: {
+                        DEFAULT: "var(--destructive)",
+                        foreground: "var(--destructive-foreground)",
+                    },
+                    border: "var(--border)",
+                    input: "var(--input)",
+                    ring: "var(--ring)",
+                }
+            },
+            fontFamily: {
+                sans: ["Inter", "system-ui", "sans-serif"],
+                mono: ["JetBrains Mono", "Consolas", "monospace"],
+            }
+        }
+    };
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --radius: 0.75rem;
+            --background: hsl(0 0% 100%);
+            --foreground: hsl(222.2 84% 4.9%);
+            --card: hsl(0 0% 100%);
+            --card-foreground: hsl(222.2 84% 4.9%);
+            --popover: hsl(0 0% 100%);
+            --popover-foreground: hsl(222.2 84% 4.9%);
+            --primary: hsl(221.2 83.2% 53.3%);
+            --primary-foreground: hsl(210 40% 98%);
+            --secondary: hsl(210 40% 96%);
+            --secondary-foreground: hsl(222.2 84% 4.9%);
+            --muted: hsl(210 40% 96%);
+            --muted-foreground: hsl(215.4 16.3% 46.9%);
+            --accent: hsl(210 40% 96%);
+            --accent-foreground: hsl(222.2 84% 4.9%);
+            --destructive: hsl(0 84.2% 60.2%);
+            --destructive-foreground: hsl(210 40% 98%);
+            --border: hsl(214.3 31.8% 91.4%);
+            --input: hsl(214.3 31.8% 91.4%);
+            --ring: hsl(221.2 83.2% 53.3%);
+        }
+        
+        .dark {
+            --background: hsl(222.2 84% 4.9%);
+            --foreground: hsl(210 40% 98%);
+            --card: hsl(222.2 84% 4.9%);
+            --card-foreground: hsl(210 40% 98%);
+            --popover: hsl(222.2 84% 4.9%);
+            --popover-foreground: hsl(210 40% 98%);
+            --primary: hsl(217.2 91.2% 59.8%);
+            --primary-foreground: hsl(222.2 84% 4.9%);
+            --secondary: hsl(217.2 32.6% 17.5%);
+            --secondary-foreground: hsl(210 40% 98%);
+            --muted: hsl(217.2 32.6% 17.5%);
+            --muted-foreground: hsl(215 20.2% 65.1%);
+            --accent: hsl(217.2 32.6% 17.5%);
+            --accent-foreground: hsl(210 40% 98%);
+            --border: hsl(217.2 32.6% 17.5%);
+            --input: hsl(217.2 32.6% 17.5%);
+            --ring: hsl(224.3 76.3% 94.1%);
+        }
+
+        .page {
+            display: none;
+        }
+        .page.active {
+            display: block;
+        }
+        
+        .globe-animation {
+            animation: rotate 20s linear infinite;
+        }
+        
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .flow-animation {
+            animation: flow 3s ease-in-out infinite;
+        }
+        
+        @keyframes flow {
+            0%, 100% { opacity: 0.4; transform: translateX(0); }
+            50% { opacity: 1; transform: translateX(10px); }
+        }
+    </style>
+</head>
+<body class="bg-background text-foreground font-sans">
+
+<!-- @COMPONENT: Navigation -->
+<nav class="bg-card border-b border-border sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-16">
+            <div class="flex items-center space-x-2">
+                <i class="fas fa-globe-americas text-2xl text-primary"></i>
+                <span class="text-xl font-bold text-foreground">TaxBridge</span>
+            </div>
+            <div class="hidden md:flex space-x-8">
+                <a href="#" onclick="showPage('home')" class="nav-link text-muted-foreground hover:text-foreground transition-colors">Home</a>
+                <a href="#" onclick="showPage('how-it-works')" class="nav-link text-muted-foreground hover:text-foreground transition-colors">How It Works</a>
+                <a href="#" onclick="showPage('tech')" class="nav-link text-muted-foreground hover:text-foreground transition-colors">Technology</a>
+                <a href="#" onclick="showPage('pilot')" class="nav-link text-muted-foreground hover:text-foreground transition-colors">Pilot Program</a>
+                <a href="#" onclick="showPage('demo')" class="nav-link text-muted-foreground hover:text-foreground transition-colors">Demo</a>
+                <a href="#" onclick="showPage('contact')" class="nav-link text-muted-foreground hover:text-foreground transition-colors">Contact</a>
+            </div>
+            <button class="bg-primary text-primary-foreground px-4 py-2 rounded-lg hover:opacity-90 transition-opacity">
+                Request Demo
+            </button>
+        </div>
+    </div>
+</nav>
+<!-- @END_COMPONENT: Navigation -->
+
+<!-- @COMPONENT: HomePage -->
+<div id="home" class="page active">
+    <!-- Hero Section -->
+    <section class="bg-gradient-to-br from-primary to-accent text-primary-foreground py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h1 class="text-4xl md:text-5xl font-bold mb-6 leading-tight">
+                        Seamless Cross-Border Tax Credit Settlement for Migrant Workers
+                    </h1>
+                    <p class="text-lg mb-8 text-primary-foreground/90">
+                        TaxBridge is a blockchain-powered system that enables transparent, secure, and automated tax credit transfers between countries, starting with bilateral pilot corridors.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <button class="bg-card text-card-foreground px-8 py-3 rounded-lg font-semibold hover:opacity-90 transition-opacity">
+                            Request a Demo
+                        </button>
+                        <button onclick="showPage('how-it-works')" class="border border-primary-foreground text-primary-foreground px-8 py-3 rounded-lg font-semibold hover:bg-primary-foreground hover:text-primary transition-colors">
+                            See How It Works
+                        </button>
+                    </div>
+                </div>
+                <div class="relative">
+                    <!-- Global tax flow visualization -->
+                    <div class="relative w-80 h-80 mx-auto">
+                        <div class="absolute inset-0 bg-card rounded-full shadow-2xl flex items-center justify-center globe-animation">
+                            <i class="fas fa-globe text-6xl text-primary"></i>
+                        </div>
+                        <!-- Tax document flow indicators -->
+                        <div class="absolute top-16 -right-8 bg-secondary text-secondary-foreground px-3 py-2 rounded-lg text-sm flow-animation">
+                            <i class="fas fa-file-invoice-dollar mr-1"></i>Tax Credit
+                        </div>
+                        <div class="absolute bottom-16 -left-8 bg-secondary text-secondary-foreground px-3 py-2 rounded-lg text-sm flow-animation" style="animation-delay: 1.5s;">
+                            <i class="fas fa-handshake mr-1"></i>DTAA
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section class="py-16 bg-muted">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-foreground mb-4">The Global Tax Challenge for Migrant Workers</h2>
+                <p class="text-lg text-muted-foreground">Every year, millions of migrants lose money due to poor cross-border tax infrastructure</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="text-center">
+                    <div class="bg-destructive text-destructive-foreground w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-times text-2xl"></i>
+                    </div>
+                    <h3 class="font-semibold mb-2">Double Taxation</h3>
+                    <p class="text-muted-foreground text-sm">Despite DTAA treaties, complex processes lead to double taxation</p>
+                </div>
+                <div class="text-center">
+                    <div class="bg-destructive text-destructive-foreground w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-file-alt text-2xl"></i>
+                    </div>
+                    <h3 class="font-semibold mb-2">Manual Filings</h3>
+                    <p class="text-muted-foreground text-sm">Complex manual processes to claim tax credits across borders</p>
+                </div>
+                <div class="text-center">
+                    <div class="bg-destructive text-destructive-foreground w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-eye-slash text-2xl"></i>
+                    </div>
+                    <h3 class="font-semibold mb-2">No Transparency</h3>
+                    <p class="text-muted-foreground text-sm">Lack of transparency between tax authorities</p>
+                </div>
+                <div class="text-center">
+                    <div class="bg-destructive text-destructive-foreground w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-lock text-2xl"></i>
+                    </div>
+                    <h3 class="font-semibold mb-2">Zero Portability</h3>
+                    <p class="text-muted-foreground text-sm">No portability of tax benefits across borders</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution Section -->
+    <section class="py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-foreground mb-4">TaxBridge: Your Cross-Border Tax Credit Layer</h2>
+                <p class="text-lg text-muted-foreground">Ensuring transparency, trust, and compliance without compromising sovereignty</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-card border border-border rounded-lg p-6 text-center hover:shadow-lg transition-shadow">
+                    <div class="bg-primary text-primary-foreground w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-link text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-3">Permissioned Blockchain</h3>
+                    <p class="text-muted-foreground text-sm">Secure network between participating tax authorities</p>
+                </div>
+                <div class="bg-card border border-border rounded-lg p-6 text-center hover:shadow-lg transition-shadow">
+                    <div class="bg-secondary text-secondary-foreground w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-shield-alt text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-3">Zero-Knowledge Proofs</h3>
+                    <p class="text-muted-foreground text-sm">Private tax verification without exposing sensitive data</p>
+                </div>
+                <div class="bg-card border border-border rounded-lg p-6 text-center hover:shadow-lg transition-shadow">
+                    <div class="bg-accent text-accent-foreground w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-file-contract text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-3">Smart Contracts</h3>
+                    <p class="text-muted-foreground text-sm">Automated enforcement of DTAA rules and regulations</p>
+                </div>
+                <div class="bg-card border border-border rounded-lg p-6 text-center hover:shadow-lg transition-shadow">
+                    <div class="bg-primary text-primary-foreground w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-id-card text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-3">Migrant Tax Identity</h3>
+                    <p class="text-muted-foreground text-sm">Secure, portable tax credentials across jurisdictions</p>
+                </div>
+                <div class="bg-card border border-border rounded-lg p-6 text-center hover:shadow-lg transition-shadow">
+                    <div class="bg-secondary text-secondary-foreground w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-robot text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-3">Automated Settlement</h3>
+                    <p class="text-muted-foreground text-sm">Automatic credit settlement to home country's tax system</p>
+                </div>
+                <div class="bg-card border border-border rounded-lg p-6 text-center hover:shadow-lg transition-shadow">
+                    <div class="bg-accent text-accent-foreground w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-exchange-alt text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-3">Bilateral Corridors</h3>
+                    <p class="text-muted-foreground text-sm">Starting with high-volume migration routes</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pilot Use Case Section -->
+    <section class="py-16 bg-muted">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-card border border-border rounded-xl p-8">
+                <div class="text-center mb-8">
+                    <h2 class="text-3xl font-bold text-foreground mb-4">Pilot: India ↔ Germany Tax Corridor</h2>
+                    <p class="text-lg text-muted-foreground">Real-world implementation with proven demand</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-primary mb-2">300,000+</div>
+                        <p class="text-muted-foreground">Indian professionals in Germany annually</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-secondary mb-2">$500M+</div>
+                        <p class="text-muted-foreground">Potential in double-taxation credits</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-accent mb-2">✅</div>
+                        <p class="text-muted-foreground">Strong DTAA already in place</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-primary mb-2">🧪</div>
+                        <p class="text-muted-foreground">Ready for closed-loop pilot</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-16">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl font-bold text-foreground mb-4">Ready to Transform Cross-Border Taxation?</h2>
+            <p class="text-lg text-muted-foreground mb-8">Join leading governments and institutions in building the future of international tax cooperation.</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button onclick="showPage('pilot')" class="bg-primary text-primary-foreground px-8 py-3 rounded-lg font-semibold hover:opacity-90 transition-opacity">
+                    View Pilot Program
+                </button>
+                <button onclick="showPage('demo')" class="border border-border text-foreground px-8 py-3 rounded-lg font-semibold hover:bg-muted transition-colors">
+                    Try Interactive Demo
+                </button>
+            </div>
+        </div>
+    </section>
+</div>
+<!-- @END_COMPONENT: HomePage -->
+
+<!-- @COMPONENT: HowItWorksPage -->
+<div id="how-it-works" class="page">
+    <section class="py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h1 class="text-4xl font-bold text-foreground mb-4">How TaxBridge Works</h1>
+                <p class="text-lg text-muted-foreground">A step-by-step guide to cross-border tax credit settlement</p>
+            </div>
+            
+            <!-- Process Steps -->
+            <div class="space-y-12">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                    <div>
+                        <div class="flex items-center mb-4">
+                            <div class="bg-primary text-primary-foreground w-12 h-12 rounded-full flex items-center justify-center font-bold text-lg mr-4">1</div>
+                            <h3 class="text-2xl font-bold">Tax Payment in Foreign Country</h3>
+                        </div>
+                        <p class="text-muted-foreground mb-4">Migrant worker pays income tax in the foreign jurisdiction (e.g., Germany). The tax authority generates a digital tax certificate.</p>
+                        <ul class="list-disc list-inside text-muted-foreground space-y-1">
+                            <li>Automated tax deduction from salary</li>
+                            <li>Digital certificate generation</li>
+                            <li>Cryptographic proof creation</li>
+                        </ul>
+                    </div>
+                    <!-- Placeholder for process diagram -->
+                    <div class="bg-card border border-border rounded-lg p-8 text-center">
+                        <i class="fas fa-building text-6xl text-primary mb-4"></i>
+                        <div class="text-lg font-semibold">German Tax Authority</div>
+                        <div class="text-muted-foreground">Generates ZKP Tax Certificate</div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                    <div class="lg:order-2">
+                        <div class="flex items-center mb-4">
+                            <div class="bg-secondary text-secondary-foreground w-12 h-12 rounded-full flex items-center justify-center font-bold text-lg mr-4">2</div>
+                            <h3 class="text-2xl font-bold">Zero-Knowledge Proof Generation</h3>
+                        </div>
+                        <p class="text-muted-foreground mb-4">The foreign tax authority generates a cryptographic proof of tax payment without revealing sensitive personal or financial information.</p>
+                        <ul class="list-disc list-inside text-muted-foreground space-y-1">
+                            <li>Privacy-preserving verification</li>
+                            <li>Cryptographic proof of payment</li>
+                            <li>No sensitive data exposure</li>
+                        </ul>
+                    </div>
+                    <div class="lg:order-1">
+                        <div class="bg-card border border-border rounded-lg p-8 text-center">
+                            <i class="fas fa-shield-alt text-6xl text-accent mb-4"></i>
+                            <div class="text-lg font-semibold">ZK Proof Engine</div>
+                            <div class="text-muted-foreground">Secure Verification System</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                    <div>
+                        <div class="flex items-center mb-4">
+                            <div class="bg-primary text-primary-foreground w-12 h-12 rounded-full flex items-center justify-center font-bold text-lg mr-4">3</div>
+                            <h3 class="text-2xl font-bold">Blockchain Network Upload</h3>
+                        </div>
+                        <p class="text-muted-foreground mb-4">The ZKP proof is uploaded to the bilateral blockchain node, creating an immutable record accessible to both tax authorities.</p>
+                        <ul class="list-disc list-inside text-muted-foreground space-y-1">
+                            <li>Immutable transaction record</li>
+                            <li>Bilateral authority access</li>
+                            <li>Smart contract execution</li>
+                        </ul>
+                    </div>
+                    <div class="bg-card border border-border rounded-lg p-8 text-center">
+                        <i class="fas fa-cubes text-6xl text-secondary mb-4"></i>
+                        <div class="text-lg font-semibold">Permissioned Blockchain</div>
+                        <div class="text-muted-foreground">Hyperledger Fabric Network</div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                    <div class="lg:order-2">
+                        <div class="flex items-center mb-4">
+                            <div class="bg-accent text-accent-foreground w-12 h-12 rounded-full flex items-center justify-center font-bold text-lg mr-4">4</div>
+                            <h3 class="text-2xl font-bold">Smart Contract Verification</h3>
+                        </div>
+                        <p class="text-muted-foreground mb-4">The home country (e.g., India) verifies the proof using smart contract logic based on the existing DTAA framework.</p>
+                        <ul class="list-disc list-inside text-muted-foreground space-y-1">
+                            <li>Automated DTAA rule enforcement</li>
+                            <li>Real-time verification</li>
+                            <li>Compliance guarantee</li>
+                        </ul>
+                    </div>
+                    <div class="lg:order-1">
+                        <div class="bg-card border border-border rounded-lg p-8 text-center">
+                            <i class="fas fa-gavel text-6xl text-primary mb-4"></i>
+                            <div class="text-lg font-semibold">Indian Tax Authority</div>
+                            <div class="text-muted-foreground">Verifies & Processes Credit</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                    <div>
+                        <div class="flex items-center mb-4">
+                            <div class="bg-secondary text-secondary-foreground w-12 h-12 rounded-full flex items-center justify-center font-bold text-lg mr-4">5</div>
+                            <h3 class="text-2xl font-bold">Automatic Credit Reflection</h3>
+                        </div>
+                        <p class="text-muted-foreground mb-4">Tax credit is automatically reflected in the migrant's home country tax filing via their Migrant Tax Identity (MTI).</p>
+                        <ul class="list-disc list-inside text-muted-foreground space-y-1">
+                            <li>Instant credit application</li>
+                            <li>MTI-based identity management</li>
+                            <li>Automated refund processing</li>
+                        </ul>
+                    </div>
+                    <div class="bg-card border border-border rounded-lg p-8 text-center">
+                        <i class="fas fa-wallet text-6xl text-secondary mb-4"></i>
+                        <div class="text-lg font-semibold">Migrant Tax Wallet</div>
+                        <div class="text-muted-foreground">Digital Tax Identity & Credits</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+<!-- @END_COMPONENT: HowItWorksPage -->
+
+<!-- @COMPONENT: TechPage -->
+<div id="tech" class="page">
+    <section class="py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h1 class="text-4xl font-bold text-foreground mb-4">Built on Proven, Scalable Technologies</h1>
+                <p class="text-lg text-muted-foreground">Enterprise-grade infrastructure for government-level security and compliance</p>
+            </div>
+
+            <!-- Architecture Diagram -->
+            <div class="mb-16">
+                <h2 class="text-2xl font-bold text-foreground mb-8 text-center">System Architecture</h2>
+                <div class="bg-card border border-border rounded-xl p-8">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div class="text-center">
+                            <div class="bg-primary text-primary-foreground rounded-lg p-4 mb-4">
+                                <i class="fas fa-desktop text-3xl mb-2"></i>
+                                <h3 class="font-semibold">Frontend Layer</h3>
+                            </div>
+                            <ul class="text-sm text-muted-foreground space-y-1">
+                                <li>React.js + Tailwind CSS</li>
+                                <li>Government Portal UI</li>
+                                <li>Migrant Wallet Interface</li>
+                            </ul>
+                        </div>
+                        <div class="text-center">
+                            <div class="bg-secondary text-secondary-foreground rounded-lg p-4 mb-4">
+                                <i class="fas fa-server text-3xl mb-2"></i>
+                                <h3 class="font-semibold">Application Layer</h3>
+                            </div>
+                            <ul class="text-sm text-muted-foreground space-y-1">
+                                <li>Node.js + Express.js</li>
+                                <li>PostgreSQL Database</li>
+                                <li>IPFS Document Storage</li>
+                            </ul>
+                        </div>
+                        <div class="text-center">
+                            <div class="bg-accent text-accent-foreground rounded-lg p-4 mb-4">
+                                <i class="fas fa-link text-3xl mb-2"></i>
+                                <h3 class="font-semibold">Blockchain Layer</h3>
+                            </div>
+                            <ul class="text-sm text-muted-foreground space-y-1">
+                                <li>Hyperledger Fabric</li>
+                                <li>Smart Contracts (Chaincode)</li>
+                                <li>Zero-Knowledge Proofs</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tech Stack Details -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div>
+                    <h3 class="text-2xl font-bold text-foreground mb-6">Blockchain Infrastructure</h3>
+                    <div class="space-y-4">
+                        <div class="bg-card border border-border rounded-lg p-4">
+                            <div class="flex items-center mb-2">
+                                <i class="fas fa-cubes text-primary mr-3"></i>
+                                <h4 class="font-semibold">Hyperledger Fabric</h4>
+                            </div>
+                            <p class="text-muted-foreground text-sm">Permissioned DLT designed for enterprise and government use cases</p>
+                        </div>
+                        <div class="bg-card border border-border rounded-lg p-4">
+                            <div class="flex items-center mb-2">
+                                <i class="fas fa-file-contract text-secondary mr-3"></i>
+                                <h4 class="font-semibold">Smart Contracts</h4>
+                            </div>
+                            <p class="text-muted-foreground text-sm">Encoded DTAA rules for automated compliance and verification</p>
+                        </div>
+                        <div class="bg-card border border-border rounded-lg p-4">
+                            <div class="flex items-center mb-2">
+                                <i class="fas fa-user-secret text-accent mr-3"></i>
+                                <h4 class="font-semibold">Zero-Knowledge Proofs</h4>
+                            </div>
+                            <p class="text-muted-foreground text-sm">Privacy-preserving verification without data exposure</p>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-2xl font-bold text-foreground mb-6">Security & Compliance</h3>
+                    <div class="space-y-4">
+                        <div class="bg-card border border-border rounded-lg p-4">
+                            <div class="flex items-center mb-2">
+                                <i class="fas fa-shield-alt text-primary mr-3"></i>
+                                <h4 class="font-semibold">GDPR Compliance</h4>
+                            </div>
+                            <p class="text-muted-foreground text-sm">Full compliance with European data protection regulations</p>
+                        </div>
+                        <div class="bg-card border border-border rounded-lg p-4">
+                            <div class="flex items-center mb-2">
+                                <i class="fas fa-users-cog text-secondary mr-3"></i>
+                                <h4 class="font-semibold">Role-Based Access</h4>
+                            </div>
+                            <p class="text-muted-foreground text-sm">Granular permissions for tax authorities and migrant users</p>
+                        </div>
+                        <div class="bg-card border border-border rounded-lg p-4">
+                            <div class="flex items-center mb-2">
+                                <i class="fas fa-plug text-accent mr-3"></i>
+                                <h4 class="font-semibold">API Integration</h4>
+                            </div>
+                            <p class="text-muted-foreground text-sm">Interoperable APIs with existing tax authority systems</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+<!-- @END_COMPONENT: HowItWorksPage -->
+
+<!-- @COMPONENT: PilotPage -->
+<div id="pilot" class="page">
+    <section class="py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h1 class="text-4xl font-bold text-foreground mb-4">India-Germany Pilot Program</h1>
+                <p class="text-lg text-muted-foreground">Demonstrating real-world impact with established migration corridor</p>
+            </div>
+
+            <!-- Pilot Statistics -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+                <div class="bg-card border border-border rounded-lg p-6 text-center">
+                    <i class="fas fa-users text-4xl text-primary mb-4"></i>
+                    <div class="text-2xl font-bold text-foreground mb-2">300,000+</div>
+                    <p class="text-muted-foreground">Indian professionals working in Germany annually</p>
+                </div>
+                <div class="bg-card border border-border rounded-lg p-6 text-center">
+                    <i class="fas fa-dollar-sign text-4xl text-secondary mb-4"></i>
+                    <div class="text-2xl font-bold text-foreground mb-2">$500M+</div>
+                    <p class="text-muted-foreground">Potential annual value in tax credit settlements</p>
+                </div>
+                <div class="bg-card border border-border rounded-lg p-6 text-center">
+                    <i class="fas fa-handshake text-4xl text-accent mb-4"></i>
+                    <div class="text-2xl font-bold text-foreground mb-2">1996</div>
+                    <p class="text-muted-foreground">Year of India-Germany DTAA establishment</p>
+                </div>
+            </div>
+
+            <!-- Interactive DTAA Checker -->
+            <div class="bg-card border border-border rounded-xl p-8 mb-12">
+                <h2 class="text-2xl font-bold text-foreground mb-6">Interactive DTAA Checker</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-semibold text-foreground mb-2">Source Country</label>
+                        <select id="sourceCountry" class="w-full p-3 border border-input rounded-lg bg-background text-foreground">
+                            <option>India</option>
+                            <option>Germany</option>
+                            <option>United States</option>
+                            <option>United Kingdom</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-foreground mb-2">Destination Country</label>
+                        <select id="destCountry" class="w-full p-3 border border-input rounded-lg bg-background text-foreground">
+                            <option>Germany</option>
+                            <option>India</option>
+                            <option>United States</option>
+                            <option>United Kingdom</option>
+                        </select>
+                    </div>
+                </div>
+                <button onclick="checkDTAA()" class="mt-6 bg-primary text-primary-foreground px-6 py-3 rounded-lg font-semibold hover:opacity-90 transition-opacity">
+                    Check DTAA Rules
+                </button>
+                <div id="dtaaResults" class="mt-6 p-4 bg-muted rounded-lg hidden">
+                    <!-- Results will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Pilot Timeline -->
+            <div class="bg-muted rounded-xl p-8">
+                <h2 class="text-2xl font-bold text-foreground mb-6 text-center">Implementation Timeline</h2>
+                <div class="space-y-6">
+                    <div class="flex items-center">
+                        <div class="bg-primary text-primary-foreground w-8 h-8 rounded-full flex items-center justify-center mr-4 text-sm font-bold">Q1</div>
+                        <div>
+                            <h4 class="font-semibold">Stakeholder Agreements</h4>
+                            <p class="text-muted-foreground text-sm">Formal agreements with Indian and German tax authorities</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center">
+                        <div class="bg-secondary text-secondary-foreground w-8 h-8 rounded-full flex items-center justify-center mr-4 text-sm font-bold">Q2</div>
+                        <div>
+                            <h4 class="font-semibold">Pilot Infrastructure Setup</h4>
+                            <p class="text-muted-foreground text-sm">Blockchain network deployment and integration testing</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center">
+                        <div class="bg-accent text-accent-foreground w-8 h-8 rounded-full flex items-center justify-center mr-4 text-sm font-bold">Q3</div>
+                        <div>
+                            <h4 class="font-semibold">Limited User Testing</h4>
+                            <p class="text-muted-foreground text-sm">100 migrant worker participants for initial validation</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center">
+                        <div class="bg-primary text-primary-foreground w-8 h-8 rounded-full flex items-center justify-center mr-4 text-sm font-bold">Q4</div>
+                        <div>
+                            <h4 class="font-semibold">Full Pilot Launch</h4>
+                            <p class="text-muted-foreground text-sm">Open to all eligible India-Germany tax credit cases</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+<!-- @END_COMPONENT: PilotPage -->
+
+<!-- @COMPONENT: DemoPage -->
+<div id="demo" class="page">
+    <section class="py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h1 class="text-4xl font-bold text-foreground mb-4">Interactive Demo</h1>
+                <p class="text-lg text-muted-foreground">Experience TaxBridge from different user perspectives</p>
+            </div>
+
+            <!-- Demo Navigation -->
+            <div class="flex justify-center mb-8">
+                <div class="bg-card border border-border rounded-lg p-1 inline-flex">
+                    <button onclick="showDemo('migrant')" id="migrantTab" class="demo-tab active px-6 py-2 rounded-md font-semibold transition-all">
+                        Migrant Worker View
+                    </button>
+                    <button onclick="showDemo('authority')" id="authorityTab" class="demo-tab px-6 py-2 rounded-md font-semibold transition-all">
+                        Tax Authority Admin
+                    </button>
+                </div>
+            </div>
+
+            <!-- Migrant Demo -->
+            <div id="migrant-demo" class="demo-content">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="text-xl font-bold text-foreground mb-4">Migrant Tax Wallet</h3>
+                        <div class="bg-card border border-border rounded-lg p-6">
+                            <div class="flex items-center mb-4">
+                                <!-- Profile image placeholder -->
+                                <div class="w-12 h-12 bg-muted rounded-full flex items-center justify-center mr-4">
+                                    <i class="fas fa-user text-muted-foreground"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold" data-mock="true">Rajesh Kumar</h4>
+                                    <p class="text-muted-foreground text-sm" data-mock="true">MTI: 0x7f9a2b...</p>
+                                </div>
+                            </div>
+                            
+                            <div class="space-y-4">
+                                <div class="bg-muted rounded-lg p-4">
+                                    <div class="flex justify-between items-center mb-2">
+                                        <span class="text-sm font-semibold">Active Tax Credits</span>
+                                        <span class="text-xs text-muted-foreground">Updated 2 min ago</span>
+                                    </div>
+                                    <div class="text-2xl font-bold text-secondary" data-mock="true">€12,450.00</div>
+                                    <p class="text-sm text-muted-foreground">Available for India filing</p>
+                                </div>
+                                
+                                <div class="bg-muted rounded-lg p-4">
+                                    <h5 class="font-semibold text-sm mb-3">Recent Transactions</h5>
+                                    <div class="space-y-2">
+                                        <div class="flex justify-between items-center text-sm" data-mock="true">
+                                            <span>German Tax Payment</span>
+                                            <span class="text-primary font-semibold">+€4,150</span>
+                                        </div>
+                                        <div class="flex justify-between items-center text-sm" data-mock="true">
+                                            <span>India Credit Applied</span>
+                                            <span class="text-secondary font-semibold">-€2,200</span>
+                                        </div>
+                                        <div class="flex justify-between items-center text-sm" data-mock="true">
+                                            <span>Pending Verification</span>
+                                            <span class="text-muted-foreground">€1,200</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h3 class="text-xl font-bold text-foreground mb-4">Credit Transfer Process</h3>
+                        <div class="bg-card border border-border rounded-lg p-6">
+                            <div class="space-y-4">
+                                <div class="flex items-center p-3 bg-primary/10 rounded-lg">
+                                    <div class="bg-primary text-primary-foreground w-8 h-8 rounded-full flex items-center justify-center mr-3 text-sm">✓</div>
+                                    <div>
+                                        <h5 class="font-semibold text-sm">Tax Paid in Germany</h5>
+                                        <p class="text-xs text-muted-foreground">ZKP Generated & Verified</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-center p-3 bg-secondary/10 rounded-lg">
+                                    <div class="bg-secondary text-secondary-foreground w-8 h-8 rounded-full flex items-center justify-center mr-3 text-sm">✓</div>
+                                    <div>
+                                        <h5 class="font-semibold text-sm">Blockchain Verification</h5>
+                                        <p class="text-xs text-muted-foreground">Smart Contract Executed</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-center p-3 bg-accent/10 rounded-lg">
+                                    <div class="bg-accent text-accent-foreground w-8 h-8 rounded-full flex items-center justify-center mr-3 text-sm">⏳</div>
+                                    <div>
+                                        <h5 class="font-semibold text-sm">India Credit Processing</h5>
+                                        <p class="text-xs text-muted-foreground">Awaiting Final Approval</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tax Authority Admin Demo -->
+            <div id="authority-demo" class="demo-content hidden">
+                <div class="bg-card border border-border rounded-xl p-8">
+                    <h3 class="text-2xl font-bold text-foreground mb-6">Tax Authority Dashboard</h3>
+                    
+                    <!-- Admin Stats -->
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                        <div class="bg-muted rounded-lg p-4 text-center">
+                            <div class="text-2xl font-bold text-primary" data-mock="true">2,847</div>
+                            <p class="text-sm text-muted-foreground">Active Credit Claims</p>
+                        </div>
+                        <div class="bg-muted rounded-lg p-4 text-center">
+                            <div class="text-2xl font-bold text-secondary" data-mock="true">€45.2M</div>
+                            <p class="text-sm text-muted-foreground">Credits Processed</p>
+                        </div>
+                        <div class="bg-muted rounded-lg p-4 text-center">
+                            <div class="text-2xl font-bold text-accent" data-mock="true">99.7%</div>
+                            <p class="text-sm text-muted-foreground">Verification Success Rate</p>
+                        </div>
+                        <div class="bg-muted rounded-lg p-4 text-center">
+                            <div class="text-2xl font-bold text-primary" data-mock="true">24</div>
+                            <p class="text-sm text-muted-foreground">Avg. Processing Hours</p>
+                        </div>
+                    </div>
+
+                    <!-- Transaction Monitor -->
+                    <div class="mb-8">
+                        <h4 class="text-lg font-semibold text-foreground mb-4">Recent Blockchain Transactions</h4>
+                        <div class="overflow-x-auto">
+                            <table class="w-full">
+                                <thead>
+                                    <tr class="border-b border-border">
+                                        <th class="text-left p-3 font-semibold text-foreground">Transaction ID</th>
+                                        <th class="text-left p-3 font-semibold text-foreground">MTI</th>
+                                        <th class="text-left p-3 font-semibold text-foreground">Amount</th>
+                                        <th class="text-left p-3 font-semibold text-foreground">Status</th>
+                                        <th class="text-left p-3 font-semibold text-foreground">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="border-b border-border" data-mock="true">
+                                        <td class="p-3 font-mono text-sm">0xa7f9c2...</td>
+                                        <td class="p-3 text-sm">MTI-DE-001247</td>
+                                        <td class="p-3 text-sm">€4,150.00</td>
+                                        <td class="p-3">
+                                            <span class="bg-secondary text-secondary-foreground px-2 py-1 rounded text-xs">Verified</span>
+                                        </td>
+                                        <td class="p-3">
+                                            <button class="text-primary hover:underline text-sm">View Details</button>
+                                        </td>
+                                    </tr>
+                                    <tr class="border-b border-border" data-mock="true">
+                                        <td class="p-3 font-mono text-sm">0xb8e1d3...</td>
+                                        <td class="p-3 text-sm">MTI-DE-001248</td>
+                                        <td class="p-3 text-sm">€2,890.00</td>
+                                        <td class="p-3">
+                                            <span class="bg-accent text-accent-foreground px-2 py-1 rounded text-xs">Processing</span>
+                                        </td>
+                                        <td class="p-3">
+                                            <button class="text-primary hover:underline text-sm">View Details</button>
+                                        </td>
+                                    </tr>
+                                    <tr class="border-b border-border" data-mock="true">
+                                        <td class="p-3 font-mono text-sm">0xc9f2e4...</td>
+                                        <td class="p-3 text-sm">MTI-DE-001249</td>
+                                        <td class="p-3 text-sm">€6,720.00</td>
+                                        <td class="p-3">
+                                            <span class="bg-primary text-primary-foreground px-2 py-1 rounded text-xs">Approved</span>
+                                        </td>
+                                        <td class="p-3">
+                                            <button class="text-primary hover:underline text-sm">View Details</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Smart Contract Logs -->
+                    <div>
+                        <h4 class="text-lg font-semibold text-foreground mb-4">Smart Contract Execution Logs</h4>
+                        <div class="bg-muted rounded-lg p-4 font-mono text-sm space-y-2">
+                            <div class="text-muted-foreground" data-mock="true">[2024-01-15 14:23:15] DTAA_VERIFICATION: India-Germany treaty validated</div>
+                            <div class="text-secondary" data-mock="true">[2024-01-15 14:23:16] ZKP_PROOF: Payment verification successful</div>
+                            <div class="text-primary" data-mock="true">[2024-01-15 14:23:17] CREDIT_ISSUED: €4,150.00 credited to MTI-DE-001247</div>
+                            <div class="text-accent" data-mock="true">[2024-01-15 14:23:18] NOTIFICATION: Home authority notification sent</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+<!-- @END_COMPONENT: DemoPage -->
+
+<!-- @COMPONENT: ContactPage -->
+<div id="contact" class="page">
+    <section class="py-16">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h1 class="text-4xl font-bold text-foreground mb-4">Government & Institutional Partnerships</h1>
+                <p class="text-lg text-muted-foreground">Join us in revolutionizing cross-border tax cooperation</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Contact Form -->
+                <div class="bg-card border border-border rounded-lg p-8">
+                    <h2 class="text-2xl font-bold text-foreground mb-6">Request Partnership Information</h2>
+                    <form class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-semibold text-foreground mb-2">Organization Type</label>
+                            <select class="w-full p-3 border border-input rounded-lg bg-background text-foreground">
+                                <option>Tax Authority</option>
+                                <option>Government Ministry</option>
+                                <option>Financial Institution</option>
+                                <option>Technology Partner</option>
+                                <option>Research Institution</option>
+                            </select>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-semibold text-foreground mb-2">First Name</label>
+                                <input type="text" class="w-full p-3 border border-input rounded-lg bg-background text-foreground" placeholder="Enter first name">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-foreground mb-2">Last Name</label>
+                                <input type="text" class="w-full p-3 border border-input rounded-lg bg-background text-foreground" placeholder="Enter last name">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-foreground mb-2">Official Email</label>
+                            <input type="email" class="w-full p-3 border border-input rounded-lg bg-background text-foreground" placeholder="official@organization.gov">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-foreground mb-2">Organization</label>
+                            <input type="text" class="w-full p-3 border border-input rounded-lg bg-background text-foreground" placeholder="Organization name">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-foreground mb-2">Country/Jurisdiction</label>
+                            <select class="w-full p-3 border border-input rounded-lg bg-background text-foreground">
+                                <option>Select Country</option>
+                                <option>India</option>
+                                <option>Germany</option>
+                                <option>United States</option>
+                                <option>United Kingdom</option>
+                                <option>Singapore</option>
+                                <option>UAE</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-foreground mb-2">Interest Area</label>
+                            <div class="space-y-2">
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="mr-2 rounded text-primary">
+                                    <span class="text-sm">Pilot Program Participation</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="mr-2 rounded text-primary">
+                                    <span class="text-sm">Technical Integration</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="mr-2 rounded text-primary">
+                                    <span class="text-sm">DTAA Framework Development</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="mr-2 rounded text-primary">
+                                    <span class="text-sm">Research Collaboration</span>
+                                </label>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-foreground mb-2">Additional Details</label>
+                            <textarea class="w-full p-3 border border-input rounded-lg bg-background text-foreground h-24" placeholder="Please provide additional details about your interest in TaxBridge..."></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-primary text-primary-foreground py-3 rounded-lg font-semibold hover:opacity-90 transition-opacity">
+                            Submit Partnership Inquiry
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Contact Information -->
+                <div>
+                    <div class="bg-card border border-border rounded-lg p-8 mb-6">
+                        <h3 class="text-xl font-bold text-foreground mb-4">Partnership Opportunities</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-start">
+                                <i class="fas fa-university text-primary mt-1 mr-3"></i>
+                                <div>
+                                    <h4 class="font-semibold text-sm">Government Partnerships</h4>
+                                    <p class="text-muted-foreground text-sm">Tax authorities and finance ministries</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <i class="fas fa-cogs text-secondary mt-1 mr-3"></i>
+                                <div>
+                                    <h4 class="font-semibold text-sm">Technology Integration</h4>
+                                    <p class="text-muted-foreground text-sm">API partners and system integrators</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <i class="fas fa-graduation-cap text-accent mt-1 mr-3"></i>
+                                <div>
+                                    <h4 class="font-semibold text-sm">Academic Research</h4>
+                                    <p class="text-muted-foreground text-sm">Universities and policy institutes</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Whitepaper Download -->
+                    <div class="bg-card border border-border rounded-lg p-8">
+                        <h3 class="text-xl font-bold text-foreground mb-4">Technical Documentation</h3>
+                        <p class="text-muted-foreground text-sm mb-4">Download our comprehensive whitepaper detailing the technical architecture and implementation roadmap.</p>
+                        <button class="w-full bg-secondary text-secondary-foreground py-3 rounded-lg font-semibold hover:opacity-90 transition-opacity flex items-center justify-center">
+                            <i class="fas fa-download mr-2"></i>
+                            Download Whitepaper (PDF)
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+<!-- @END_COMPONENT: ContactPage -->
+
+<!-- Footer -->
+<footer class="bg-card border-t border-border mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div>
+                <div class="flex items-center space-x-2 mb-4">
+                    <i class="fas fa-globe-americas text-2xl text-primary"></i>
+                    <span class="text-xl font-bold text-foreground">TaxBridge</span>
+                </div>
+                <p class="text-muted-foreground text-sm">Blockchain-powered cross-border tax credit settlement for transparent, fair global taxation.</p>
+            </div>
+            <div>
+                <h4 class="font-semibold text-foreground mb-3">Platform</h4>
+                <ul class="space-y-2 text-sm text-muted-foreground">
+                    <li><a href="#" onclick="showPage('home')" class="hover:text-foreground transition-colors">Home</a></li>
+                    <li><a href="#" onclick="showPage('how-it-works')" class="hover:text-foreground transition-colors">How It Works</a></li>
+                    <li><a href="#" onclick="showPage('tech')" class="hover:text-foreground transition-colors">Technology</a></li>
+                    <li><a href="#" onclick="showPage('pilot')" class="hover:text-foreground transition-colors">Pilot Program</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-semibold text-foreground mb-3">Partners</h4>
+                <ul class="space-y-2 text-sm text-muted-foreground">
+                    <li><a href="#" onclick="showPage('demo')" class="hover:text-foreground transition-colors">Demo</a></li>
+                    <li><a href="#" onclick="showPage('contact')" class="hover:text-foreground transition-colors">Contact</a></li>
+                    <li><a href="#" class="hover:text-foreground transition-colors">Documentation</a></li>
+                    <li><a href="#" class="hover:text-foreground transition-colors">API Access</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-semibold text-foreground mb-3">Legal</h4>
+                <ul class="space-y-2 text-sm text-muted-foreground">
+                    <li><a href="#" class="hover:text-foreground transition-colors">Privacy Policy</a></li>
+                    <li><a href="#" class="hover:text-foreground transition-colors">Terms of Service</a></li>
+                    <li><a href="#" class="hover:text-foreground transition-colors">GDPR Compliance</a></li>
+                    <li><a href="#" class="hover:text-foreground transition-colors">Security</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="border-t border-border pt-8 mt-8 text-center">
+            <p class="text-muted-foreground text-sm">© 2025 TaxBridge. Built for transparent, fair global taxation.</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+(function() {
+    // Page navigation system
+    function showPage(pageId) {
+        // Hide all pages
+        document.querySelectorAll('.page').forEach(page => {
+            page.classList.remove('active');
+        });
+        
+        // Show selected page
+        document.getElementById(pageId).classList.add('active');
+        
+        // Update navigation active state
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.classList.remove('text-primary');
+            link.classList.add('text-muted-foreground');
+        });
+        
+        // Scroll to top
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Demo section navigation
+    function showDemo(demoType) {
+        // Hide all demo content
+        document.querySelectorAll('.demo-content').forEach(content => {
+            content.classList.add('hidden');
+        });
+        
+        // Show selected demo
+        document.getElementById(demoType + '-demo').classList.remove('hidden');
+        
+        // Update tab active state
+        document.querySelectorAll('.demo-tab').forEach(tab => {
+            tab.classList.remove('active', 'bg-primary', 'text-primary-foreground');
+            tab.classList.add('text-muted-foreground');
+        });
+        
+        document.getElementById(demoType + 'Tab').classList.add('active', 'bg-primary', 'text-primary-foreground');
+        document.getElementById(demoType + 'Tab').classList.remove('text-muted-foreground');
+    }
+
+    // DTAA Checker functionality
+    function checkDTAA() {
+        const sourceCountry = document.getElementById('sourceCountry').value;
+        const destCountry = document.getElementById('destCountry').value;
+        const resultsDiv = document.getElementById('dtaaResults');
+        
+        // TODO: Replace with actual DTAA API call
+        const mockResults = {
+            'India-Germany': {
+                treaty: 'Active since 1996',
+                taxRate: 'Reduced withholding rates apply',
+                credits: 'Full foreign tax credit available',
+                processing: 'Automated through TaxBridge'
+            },
+            'Germany-India': {
+                treaty: 'Active since 1996',
+                taxRate: 'Progressive tax rates apply',
+                credits: 'Credit against German tax liability',
+                processing: 'Automated through TaxBridge'
+            }
+        };
+        
+        const key = sourceCountry + '-' + destCountry;
+        const result = mockResults[key] || {
+            treaty: 'DTAA exists - details being verified',
+            taxRate: 'Standard rates apply',
+            credits: 'Manual processing required',
+            processing: 'TaxBridge integration pending'
+        };
+        
+        resultsDiv.innerHTML = `
+            <h4 class="font-semibold text-foreground mb-3">${sourceCountry} → ${destCountry} Tax Rules</h4>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                <div>
+                    <strong>Treaty Status:</strong> ${result.treaty}
+                </div>
+                <div>
+                    <strong>Tax Rates:</strong> ${result.taxRate}
+                </div>
+                <div>
+                    <strong>Credit Availability:</strong> ${result.credits}
+                </div>
+                <div>
+                    <strong>Processing:</strong> ${result.processing}
+                </div>
+            </div>
+        `;
+        resultsDiv.classList.remove('hidden');
+    }
+
+    // Make functions globally available
+    window.showPage = showPage;
+    window.showDemo = showDemo;
+    window.checkDTAA = checkDTAA;
+
+    // Initialize default demo tab
+    document.addEventListener('DOMContentLoaded', function() {
+        showDemo('migrant');
+    });
+})();
+</script>
+
+</body>
+</html>

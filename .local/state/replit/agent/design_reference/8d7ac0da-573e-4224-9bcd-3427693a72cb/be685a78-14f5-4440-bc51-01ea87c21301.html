@@ -1,0 +1,1088 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaxBridge - Blockchain-Powered Cross-Border Tax Credit Settlement</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                borderRadius: {
+                    lg: "var(--radius)",
+                    md: "calc(var(--radius) - 2px)",
+                    sm: "calc(var(--radius) - 4px)",
+                },
+                colors: {
+                    background: "var(--background)",
+                    foreground: "var(--foreground)",
+                    card: {
+                        DEFAULT: "var(--card)",
+                        foreground: "var(--card-foreground)",
+                    },
+                    popover: {
+                        DEFAULT: "var(--popover)",
+                        foreground: "var(--popover-foreground)",
+                    },
+                    primary: {
+                        DEFAULT: "var(--primary)",
+                        foreground: "var(--primary-foreground)",
+                    },
+                    secondary: {
+                        DEFAULT: "var(--secondary)",
+                        foreground: "var(--secondary-foreground)",
+                    },
+                    muted: {
+                        DEFAULT: "var(--muted)",
+                        foreground: "var(--muted-foreground)",
+                    },
+                    accent: {
+                        DEFAULT: "var(--accent)",
+                        foreground: "var(--accent-foreground)",
+                    },
+                    destructive: {
+                        DEFAULT: "var(--destructive)",
+                        foreground: "var(--destructive-foreground)",
+                    },
+                    border: "var(--border)",
+                    input: "var(--input)",
+                    ring: "var(--ring)",
+                    chart: {
+                        "1": "var(--chart-1)",
+                        "2": "var(--chart-2)",
+                        "3": "var(--chart-3)",
+                        "4": "var(--chart-4)",
+                        "5": "var(--chart-5)",
+                    }
+                },
+                fontFamily: {
+                    sans: ["Inter", "system-ui", "sans-serif"],
+                }
+            },
+        }
+    };
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --radius: 0.5rem;
+            --background: hsl(210 40% 98%);
+            --foreground: hsl(222.2 84% 4.9%);
+            --card: hsl(0 0% 100%);
+            --card-foreground: hsl(222.2 84% 4.9%);
+            --popover: hsl(0 0% 100%);
+            --popover-foreground: hsl(222.2 84% 4.9%);
+            --primary: hsl(221.2 83.2% 53.3%);
+            --primary-foreground: hsl(210 40% 98%);
+            --secondary: hsl(212.7 26.8% 83.9%);
+            --secondary-foreground: hsl(222.2 84% 4.9%);
+            --muted: hsl(210 40% 96%);
+            --muted-foreground: hsl(215.4 16.3% 46.9%);
+            --accent: hsl(210 40% 96%);
+            --accent-foreground: hsl(222.2 84% 4.9%);
+            --destructive: hsl(0 84.2% 60.2%);
+            --destructive-foreground: hsl(210 40% 98%);
+            --border: hsl(214.3 31.8% 91.4%);
+            --input: hsl(214.3 31.8% 91.4%);
+            --ring: hsl(221.2 83.2% 53.3%);
+            --chart-1: hsl(12 76% 61%);
+            --chart-2: hsl(173 58% 39%);
+            --chart-3: hsl(197 37% 24%);
+            --chart-4: hsl(43 74% 66%);
+            --chart-5: hsl(27 87% 67%);
+        }
+    </style>
+</head>
+<body class="bg-background font-sans antialiased">
+    <!-- Navigation -->
+    <nav class="bg-card shadow-sm border-b border-border sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-4">
+                    <div class="flex items-center space-x-2">
+                        <div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
+                            <i class="fas fa-bridge text-primary-foreground text-sm"></i>
+                        </div>
+                        <span class="text-xl font-bold text-foreground">TaxBridge</span>
+                    </div>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#" class="text-muted-foreground hover:text-foreground transition-colors">How It Works</a>
+                    <a href="#" class="text-muted-foreground hover:text-foreground transition-colors">Technology</a>
+                    <a href="#" class="text-muted-foreground hover:text-foreground transition-colors">Partners</a>
+                    <a href="#" class="text-muted-foreground hover:text-foreground transition-colors">Contact</a>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button class="px-4 py-2 text-sm font-medium text-muted-foreground hover:text-foreground border border-border rounded-md hover:bg-muted transition-colors">
+                        Sign In
+                    </button>
+                    <button class="px-4 py-2 text-sm font-medium bg-primary text-primary-foreground rounded-md hover:bg-primary/90 transition-colors">
+                        Request Demo
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden bg-gradient-to-br from-primary/5 via-background to-secondary/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 sm:py-32">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="max-w-lg">
+                    <div class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-primary/10 text-primary mb-6">
+                        <i class="fas fa-lock mr-2"></i>
+                        Secure Blockchain Network
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-foreground leading-tight mb-6">
+                        Seamless Cross-Border 
+                        <span class="text-primary">Tax Credit</span> 
+                        Settlement
+                    </h1>
+                    <p class="text-lg text-muted-foreground mb-8">
+                        TaxBridge is a blockchain-powered system that enables transparent, secure, and automated tax credit transfers between countries for migrant workers and global citizens.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <button class="px-8 py-3 bg-primary text-primary-foreground font-semibold rounded-lg hover:bg-primary/90 transition-colors">
+                            <i class="fas fa-play mr-2"></i>
+                            See How It Works
+                        </button>
+                        <button class="px-8 py-3 border border-border text-foreground font-semibold rounded-lg hover:bg-muted transition-colors">
+                            Request Demo
+                        </button>
+                    </div>
+                </div>
+                <div class="relative">
+                    <!-- Global tax flow visualization mockup -->
+                    <div class="relative bg-card rounded-2xl shadow-xl border border-border p-8">
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="text-center">
+                                <div class="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-2">
+                                    🇮🇳
+                                </div>
+                                <span class="text-sm font-medium text-muted-foreground">India</span>
+                            </div>
+                            <div class="flex-1 flex items-center justify-center">
+                                <div class="w-full max-w-xs">
+                                    <div class="h-1 bg-primary rounded-full overflow-hidden">
+                                        <div class="h-full bg-gradient-to-r from-primary to-secondary animate-pulse"></div>
+                                    </div>
+                                    <div class="text-center mt-2">
+                                        <span class="text-xs text-muted-foreground">Tax Credits Flowing</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="text-center">
+                                <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-2">
+                                    🇩🇪
+                                </div>
+                                <span class="text-sm font-medium text-muted-foreground">Germany</span>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-3 gap-4 text-center">
+                            <div class="bg-muted rounded-lg p-4">
+                                <div class="text-2xl font-bold text-primary">₹2.4M</div>
+                                <div class="text-xs text-muted-foreground">Credits Processed</div>
+                            </div>
+                            <div class="bg-muted rounded-lg p-4">
+                                <div class="text-2xl font-bold text-secondary">1,247</div>
+                                <div class="text-xs text-muted-foreground">Active Users</div>
+                            </div>
+                            <div class="bg-muted rounded-lg p-4">
+                                <div class="text-2xl font-bold text-accent">99.9%</div>
+                                <div class="text-xs text-muted-foreground">Uptime</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section class="py-24 bg-card">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-3xl sm:text-4xl font-bold text-foreground mb-6">
+                    The Global Tax Challenge for Migrant Workers
+                </h2>
+                <p class="text-lg text-muted-foreground">
+                    Every year, millions of migrants lose money due to poor cross-border tax infrastructure. TaxBridge fixes that.
+                </p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="text-center p-6 rounded-xl border border-destructive/20 bg-destructive/5">
+                    <div class="w-12 h-12 bg-destructive/10 rounded-lg flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-times text-destructive text-xl"></i>
+                    </div>
+                    <h3 class="font-semibold text-foreground mb-2">Double Taxation</h3>
+                    <p class="text-sm text-muted-foreground">Despite DTAA treaties, workers face complex double taxation issues</p>
+                </div>
+                <div class="text-center p-6 rounded-xl border border-destructive/20 bg-destructive/5">
+                    <div class="w-12 h-12 bg-destructive/10 rounded-lg flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-file-alt text-destructive text-xl"></i>
+                    </div>
+                    <h3 class="font-semibold text-foreground mb-2">Complex Manual Filings</h3>
+                    <p class="text-sm text-muted-foreground">Overwhelming paperwork to claim legitimate tax credits</p>
+                </div>
+                <div class="text-center p-6 rounded-xl border border-destructive/20 bg-destructive/5">
+                    <div class="w-12 h-12 bg-destructive/10 rounded-lg flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-eye-slash text-destructive text-xl"></i>
+                    </div>
+                    <h3 class="font-semibold text-foreground mb-2">Lack of Transparency</h3>
+                    <p class="text-sm text-muted-foreground">No clear visibility between different tax authorities</p>
+                </div>
+                <div class="text-center p-6 rounded-xl border border-destructive/20 bg-destructive/5">
+                    <div class="w-12 h-12 bg-destructive/10 rounded-lg flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-ban text-destructive text-xl"></i>
+                    </div>
+                    <h3 class="font-semibold text-foreground mb-2">Zero Portability</h3>
+                    <p class="text-sm text-muted-foreground">Tax benefits can't follow workers across borders</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution Section -->
+    <section class="py-24 bg-gradient-to-b from-background to-muted">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-3xl sm:text-4xl font-bold text-foreground mb-6">
+                    TaxBridge: Your Cross-Border Tax Credit Layer
+                </h2>
+                <p class="text-lg text-muted-foreground">
+                    TaxBridge ensures transparency, trust, and compliance without compromising sovereignty or data privacy.
+                </p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-card p-8 rounded-xl shadow-sm border border-border">
+                    <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-6">
+                        <i class="fas fa-network-wired text-primary text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-foreground mb-4">Permissioned Blockchain Network</h3>
+                    <p class="text-muted-foreground">Secure blockchain infrastructure exclusively for tax authorities to maintain sovereignty</p>
+                </div>
+                <div class="bg-card p-8 rounded-xl shadow-sm border border-border">
+                    <div class="w-12 h-12 bg-secondary/10 rounded-lg flex items-center justify-center mb-6">
+                        <i class="fas fa-shield-alt text-secondary text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-foreground mb-4">Zero-Knowledge Proofs</h3>
+                    <p class="text-muted-foreground">Privacy-preserving verification of tax payments without exposing sensitive data</p>
+                </div>
+                <div class="bg-card p-8 rounded-xl shadow-sm border border-border">
+                    <div class="w-12 h-12 bg-accent/10 rounded-lg flex items-center justify-center mb-6">
+                        <i class="fas fa-file-contract text-accent text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-foreground mb-4">Smart Contracts</h3>
+                    <p class="text-muted-foreground">Automated enforcement of Double Taxation Avoidance Agreements (DTAAs)</p>
+                </div>
+                <div class="bg-card p-8 rounded-xl shadow-sm border border-border">
+                    <div class="w-12 h-12 bg-chart-1/10 rounded-lg flex items-center justify-center mb-6">
+                        <i class="fas fa-id-card text-chart-1 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-foreground mb-4">Migrant Tax Identity</h3>
+                    <p class="text-muted-foreground">Secure and portable tax credentials that follow you across borders</p>
+                </div>
+                <div class="bg-card p-8 rounded-xl shadow-sm border border-border">
+                    <div class="w-12 h-12 bg-chart-2/10 rounded-lg flex items-center justify-center mb-6">
+                        <i class="fas fa-cogs text-chart-2 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-foreground mb-4">Automated Settlement</h3>
+                    <p class="text-muted-foreground">Seamless credit settlement directly to your home country's tax system</p>
+                </div>
+                <div class="bg-card p-8 rounded-xl shadow-sm border border-border">
+                    <div class="w-12 h-12 bg-chart-3/10 rounded-lg flex items-center justify-center mb-6">
+                        <i class="fas fa-globe text-chart-3 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-foreground mb-4">Global Compatibility</h3>
+                    <p class="text-muted-foreground">Built to scale across 100+ country pairs with existing tax treaties</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="py-24 bg-card">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-3xl sm:text-4xl font-bold text-foreground mb-6">
+                    How TaxBridge Works
+                </h2>
+                <p class="text-lg text-muted-foreground">
+                    A simple, secure, and automated process that eliminates complexity while ensuring compliance.
+                </p>
+            </div>
+            <div class="relative">
+                <!-- Steps visualization -->
+                <div class="grid md:grid-cols-5 gap-8 relative">
+                    <!-- Step 1 -->
+                    <div class="text-center relative">
+                        <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-4 text-primary-foreground font-bold text-xl">1</div>
+                        <h3 class="font-semibold text-foreground mb-2">Pay Tax Abroad</h3>
+                        <p class="text-sm text-muted-foreground">Migrant pays tax in foreign country (e.g., Germany)</p>
+                        <div class="hidden md:block absolute top-8 left-full w-full h-0.5 bg-border -translate-y-0.5"></div>
+                    </div>
+                    <!-- Step 2 -->
+                    <div class="text-center relative">
+                        <div class="w-16 h-16 bg-secondary rounded-full flex items-center justify-center mx-auto mb-4 text-primary-foreground font-bold text-xl">2</div>
+                        <h3 class="font-semibold text-foreground mb-2">Generate ZKP</h3>
+                        <p class="text-sm text-muted-foreground">Tax authority creates zero-knowledge proof of payment</p>
+                        <div class="hidden md:block absolute top-8 left-full w-full h-0.5 bg-border -translate-y-0.5"></div>
+                    </div>
+                    <!-- Step 3 -->
+                    <div class="text-center relative">
+                        <div class="w-16 h-16 bg-accent rounded-full flex items-center justify-center mx-auto mb-4 text-primary-foreground font-bold text-xl">3</div>
+                        <h3 class="font-semibold text-foreground mb-2">Blockchain Upload</h3>
+                        <p class="text-sm text-muted-foreground">Proof uploaded to bilateral blockchain node</p>
+                        <div class="hidden md:block absolute top-8 left-full w-full h-0.5 bg-border -translate-y-0.5"></div>
+                    </div>
+                    <!-- Step 4 -->
+                    <div class="text-center relative">
+                        <div class="w-16 h-16 bg-chart-1 rounded-full flex items-center justify-center mx-auto mb-4 text-primary-foreground font-bold text-xl">4</div>
+                        <h3 class="font-semibold text-foreground mb-2">Smart Verification</h3>
+                        <p class="text-sm text-muted-foreground">Home country verifies using DTAA smart contract</p>
+                        <div class="hidden md:block absolute top-8 left-full w-full h-0.5 bg-border -translate-y-0.5"></div>
+                    </div>
+                    <!-- Step 5 -->
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-chart-2 rounded-full flex items-center justify-center mx-auto mb-4 text-primary-foreground font-bold text-xl">5</div>
+                        <h3 class="font-semibold text-foreground mb-2">Auto Credit</h3>
+                        <p class="text-sm text-muted-foreground">Tax credit automatically reflected via MTI system</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- User Dashboard Preview -->
+    <section class="py-24 bg-muted/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-3xl sm:text-4xl font-bold text-foreground mb-6">
+                    User Experience Preview
+                </h2>
+                <p class="text-lg text-muted-foreground">
+                    Simple, intuitive interfaces for both migrant workers and tax authorities.
+                </p>
+            </div>
+
+            <!-- Tab Navigation -->
+            <div class="flex justify-center mb-8">
+                <div class="bg-card rounded-lg p-1 shadow-sm border border-border inline-flex">
+                    <button class="px-6 py-3 bg-primary text-primary-foreground rounded-md font-medium transition-colors" id="userTab">
+                        <i class="fas fa-user mr-2"></i>User Dashboard
+                    </button>
+                    <button class="px-6 py-3 text-muted-foreground hover:text-foreground font-medium transition-colors" id="adminTab">
+                        <i class="fas fa-cog mr-2"></i>Admin Panel
+                    </button>
+                </div>
+            </div>
+
+            <!-- User Dashboard Mockup -->
+            <div id="userDashboard" class="max-w-5xl mx-auto">
+                <div class="bg-card rounded-xl shadow-lg border border-border overflow-hidden">
+                    <!-- Dashboard Header -->
+                    <div class="bg-gradient-to-r from-primary to-secondary p-6 text-primary-foreground">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h3 class="text-xl font-semibold">Welcome back, Raj Patel</h3>
+                                <p class="text-primary-foreground/80">Migrant Tax ID: MTI-DE-IN-2024-5847</p>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-2xl font-bold">€4,250</div>
+                                <div class="text-sm text-primary-foreground/80">Credits Available</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Dashboard Content -->
+                    <div class="p-6">
+                        <!-- Quick Actions -->
+                        <div class="grid md:grid-cols-3 gap-4 mb-8">
+                            <button class="flex items-center p-4 bg-muted rounded-lg hover:bg-muted/80 transition-colors text-left">
+                                <div class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center mr-4">
+                                    <i class="fas fa-upload text-primary"></i>
+                                </div>
+                                <div>
+                                    <div class="font-medium text-foreground">Upload Receipt</div>
+                                    <div class="text-sm text-muted-foreground">Add new tax payment</div>
+                                </div>
+                            </button>
+                            <button class="flex items-center p-4 bg-muted rounded-lg hover:bg-muted/80 transition-colors text-left">
+                                <div class="w-10 h-10 bg-secondary/10 rounded-lg flex items-center justify-center mr-4">
+                                    <i class="fas fa-file-download text-secondary"></i>
+                                </div>
+                                <div>
+                                    <div class="font-medium text-foreground">File Return</div>
+                                    <div class="text-sm text-muted-foreground">Submit to home country</div>
+                                </div>
+                            </button>
+                            <button class="flex items-center p-4 bg-muted rounded-lg hover:bg-muted/80 transition-colors text-left">
+                                <div class="w-10 h-10 bg-accent/10 rounded-lg flex items-center justify-center mr-4">
+                                    <i class="fas fa-history text-accent"></i>
+                                </div>
+                                <div>
+                                    <div class="font-medium text-foreground">View History</div>
+                                    <div class="text-sm text-muted-foreground">Track all transactions</div>
+                                </div>
+                            </button>
+                        </div>
+
+                        <!-- Recent Transactions -->
+                        <div class="bg-muted/50 rounded-lg p-6">
+                            <h4 class="font-semibold text-foreground mb-4 flex items-center">
+                                <i class="fas fa-clock mr-2 text-muted-foreground"></i>
+                                Recent Transactions
+                            </h4>
+                            <div class="space-y-4">
+                                <div class="flex items-center justify-between p-4 bg-card rounded-lg border border-border">
+                                    <div class="flex items-center space-x-4">
+                                        <div class="w-10 h-10 bg-chart-2/10 rounded-lg flex items-center justify-center">
+                                            <i class="fas fa-check text-chart-2"></i>
+                                        </div>
+                                        <div>
+                                            <div class="font-medium text-foreground">German Income Tax Q4 2024</div>
+                                            <div class="text-sm text-muted-foreground">Verified on blockchain • Block #45821</div>
+                                        </div>
+                                    </div>
+                                    <div class="text-right">
+                                        <div class="font-semibold text-foreground">€1,250</div>
+                                        <div class="text-sm text-chart-2">Available for credit</div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between p-4 bg-card rounded-lg border border-border">
+                                    <div class="flex items-center space-x-4">
+                                        <div class="w-10 h-10 bg-orange-100 rounded-lg flex items-center justify-center">
+                                            <i class="fas fa-clock text-orange-600"></i>
+                                        </div>
+                                        <div>
+                                            <div class="font-medium text-foreground">German VAT Refund</div>
+                                            <div class="text-sm text-muted-foreground">Pending verification • Submitted 2 days ago</div>
+                                        </div>
+                                    </div>
+                                    <div class="text-right">
+                                        <div class="font-semibold text-foreground">€380</div>
+                                        <div class="text-sm text-orange-600">Pending</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Admin Dashboard Mockup (Hidden by default) -->
+            <div id="adminDashboard" class="max-w-5xl mx-auto hidden">
+                <div class="bg-card rounded-xl shadow-lg border border-border overflow-hidden">
+                    <!-- Admin Header -->
+                    <div class="bg-gradient-to-r from-chart-3 to-primary p-6 text-primary-foreground">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h3 class="text-xl font-semibold">Tax Authority Dashboard</h3>
+                                <p class="text-primary-foreground/80">Ministry of Finance - India Node</p>
+                            </div>
+                            <div class="flex items-center space-x-4">
+                                <div class="text-center">
+                                    <div class="text-lg font-bold">1,247</div>
+                                    <div class="text-xs text-primary-foreground/80">Active MTIs</div>
+                                </div>
+                                <div class="text-center">
+                                    <div class="text-lg font-bold">₹18.4Cr</div>
+                                    <div class="text-xs text-primary-foreground/80">Credits Processed</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Admin Content -->
+                    <div class="p-6">
+                        <!-- Network Status -->
+                        <div class="grid md:grid-cols-3 gap-6 mb-8">
+                            <div class="bg-muted/50 rounded-lg p-4">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-sm font-medium text-muted-foreground">Network Status</span>
+                                    <div class="w-3 h-3 bg-chart-2 rounded-full animate-pulse"></div>
+                                </div>
+                                <div class="text-2xl font-bold text-foreground">Active</div>
+                                <div class="text-sm text-muted-foreground">All nodes synchronized</div>
+                            </div>
+                            <div class="bg-muted/50 rounded-lg p-4">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-sm font-medium text-muted-foreground">Pending Verifications</span>
+                                    <i class="fas fa-clock text-orange-500"></i>
+                                </div>
+                                <div class="text-2xl font-bold text-foreground">23</div>
+                                <div class="text-sm text-muted-foreground">Requiring review</div>
+                            </div>
+                            <div class="bg-muted/50 rounded-lg p-4">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-sm font-medium text-muted-foreground">Today's Settlements</span>
+                                    <i class="fas fa-exchange-alt text-chart-2"></i>
+                                </div>
+                                <div class="text-2xl font-bold text-foreground">156</div>
+                                <div class="text-sm text-muted-foreground">Automated credits</div>
+                            </div>
+                        </div>
+
+                        <!-- Blockchain Explorer -->
+                        <div class="bg-muted/30 rounded-lg p-6">
+                            <h4 class="font-semibold text-foreground mb-4 flex items-center">
+                                <i class="fas fa-cube mr-2 text-primary"></i>
+                                Recent Blockchain Transactions
+                            </h4>
+                            <div class="space-y-3">
+                                <div class="flex items-center justify-between p-4 bg-card rounded-lg border border-border">
+                                    <div class="flex items-center space-x-4">
+                                        <div class="font-mono text-sm text-muted-foreground">Block #45823</div>
+                                        <div class="text-sm text-foreground">ZKP Verification: MTI-DE-IN-2024-5849</div>
+                                    </div>
+                                    <div class="text-sm text-chart-2 font-medium">Confirmed</div>
+                                </div>
+                                <div class="flex items-center justify-between p-4 bg-card rounded-lg border border-border">
+                                    <div class="flex items-center space-x-4">
+                                        <div class="font-mono text-sm text-muted-foreground">Block #45822</div>
+                                        <div class="text-sm text-foreground">Credit Settlement: €890 → ₹78,120</div>
+                                    </div>
+                                    <div class="text-sm text-chart-2 font-medium">Confirmed</div>
+                                </div>
+                                <div class="flex items-center justify-between p-4 bg-card rounded-lg border border-border">
+                                    <div class="flex items-center space-x-4">
+                                        <div class="font-mono text-sm text-muted-foreground">Block #45821</div>
+                                        <div class="text-sm text-foreground">DTAA Rule Update: India-Germany Treaty v2.1</div>
+                                    </div>
+                                    <div class="text-sm text-chart-2 font-medium">Confirmed</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tech Stack Section -->
+    <section class="py-24 bg-gradient-to-b from-background to-muted">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-3xl sm:text-4xl font-bold text-foreground mb-6">
+                    Built on Proven, Scalable, Secure Technologies
+                </h2>
+            </div>
+            <div class="grid lg:grid-cols-3 gap-8">
+                <!-- Blockchain Layer -->
+                <div class="bg-card rounded-xl shadow-sm border border-border p-8">
+                    <h3 class="text-xl font-semibold text-foreground mb-6 flex items-center">
+                        <i class="fas fa-link mr-3 text-primary"></i>
+                        Blockchain Layer
+                    </h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-shield-alt text-primary"></i>
+                            <span class="text-foreground">Hyperledger Fabric / R3 Corda</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-file-contract text-secondary"></i>
+                            <span class="text-foreground">Smart Contracts (Chaincode)</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-user-secret text-accent"></i>
+                            <span class="text-foreground">Zero-Knowledge Proofs</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Application Layer -->
+                <div class="bg-card rounded-xl shadow-sm border border-border p-8">
+                    <h3 class="text-xl font-semibold text-foreground mb-6 flex items-center">
+                        <i class="fas fa-code mr-3 text-secondary"></i>
+                        Application Layer
+                    </h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center space-x-3">
+                            <i class="fab fa-react text-blue-500"></i>
+                            <span class="text-foreground">React.js + Tailwind CSS</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="fab fa-node-js text-green-500"></i>
+                            <span class="text-foreground">Node.js + Express.js</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-database text-blue-600"></i>
+                            <span class="text-foreground">PostgreSQL + IPFS</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-wallet text-chart-1"></i>
+                            <span class="text-foreground">Digital Identity Wallet</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Security & Compliance -->
+                <div class="bg-card rounded-xl shadow-sm border border-border p-8">
+                    <h3 class="text-xl font-semibold text-foreground mb-6 flex items-center">
+                        <i class="fas fa-lock mr-3 text-chart-2"></i>
+                        Security & Compliance
+                    </h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-check-circle text-chart-2"></i>
+                            <span class="text-foreground">GDPR-Compliant Data Handling</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-users-cog text-chart-2"></i>
+                            <span class="text-foreground">Role-based Access Control</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-plug text-chart-2"></i>
+                            <span class="text-foreground">Interoperable APIs</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pilot Use Case -->
+    <section class="py-24 bg-card">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <div class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-chart-2/10 text-chart-2 mb-6">
+                        <i class="fas fa-rocket mr-2"></i>
+                        Live Pilot Program
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-foreground mb-6">
+                        Pilot: India ↔ Germany Tax Corridor
+                    </h2>
+                    <div class="grid grid-cols-2 gap-6 mb-8">
+                        <div class="text-center p-6 bg-muted rounded-xl">
+                            <div class="text-3xl font-bold text-primary mb-2">300K+</div>
+                            <div class="text-sm text-muted-foreground">Indian professionals in Germany annually</div>
+                        </div>
+                        <div class="text-center p-6 bg-muted rounded-xl">
+                            <div class="text-3xl font-bold text-secondary mb-2">$500M+</div>
+                            <div class="text-sm text-muted-foreground">Potential in double-taxation credits</div>
+                        </div>
+                        <div class="text-center p-6 bg-muted rounded-xl">
+                            <div class="text-3xl font-bold text-accent mb-2">Strong</div>
+                            <div class="text-sm text-muted-foreground">DTAA already in place</div>
+                        </div>
+                        <div class="text-center p-6 bg-muted rounded-xl">
+                            <div class="text-3xl font-bold text-chart-2 mb-2">Ready</div>
+                            <div class="text-sm text-muted-foreground">For Ministry collaboration</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-gradient-to-br from-primary/10 to-secondary/10 rounded-2xl p-8">
+                    <!-- Network visualization mockup -->
+                    <div class="text-center mb-8">
+                        <h4 class="font-semibold text-foreground mb-4">Bilateral Blockchain Network</h4>
+                    </div>
+                    <div class="flex items-center justify-between mb-8">
+                        <div class="text-center">
+                            <div class="w-20 h-20 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-3 shadow-lg">
+                                <span class="text-2xl">🇮🇳</span>
+                            </div>
+                            <div class="font-semibold text-foreground">India Node</div>
+                            <div class="text-sm text-muted-foreground">Ministry of Finance</div>
+                            <div class="mt-2">
+                                <span class="inline-flex items-center px-2 py-1 rounded-full text-xs bg-chart-2/10 text-chart-2">
+                                    <i class="fas fa-circle mr-1 text-xs"></i>Online
+                                </span>
+                            </div>
+                        </div>
+                        <div class="flex-1 flex flex-col items-center">
+                            <div class="w-full max-w-xs h-1 bg-primary rounded-full mb-2"></div>
+                            <div class="text-xs text-muted-foreground">Encrypted Channel</div>
+                            <div class="text-xs text-primary font-medium">15 transactions/min</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-20 h-20 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-3 shadow-lg">
+                                <span class="text-2xl">🇩🇪</span>
+                            </div>
+                            <div class="font-semibold text-foreground">Germany Node</div>
+                            <div class="text-sm text-muted-foreground">Bundesfinanzministerium</div>
+                            <div class="mt-2">
+                                <span class="inline-flex items-center px-2 py-1 rounded-full text-xs bg-chart-2/10 text-chart-2">
+                                    <i class="fas fa-circle mr-1 text-xs"></i>Online
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-3 gap-4 text-center text-sm">
+                        <div>
+                            <div class="font-semibold text-chart-2">99.9%</div>
+                            <div class="text-muted-foreground">Uptime</div>
+                        </div>
+                        <div>
+                            <div class="font-semibold text-primary">156ms</div>
+                            <div class="text-muted-foreground">Avg Response</div>
+                        </div>
+                        <div>
+                            <div class="font-semibold text-secondary">45,821</div>
+                            <div class="text-muted-foreground">Blocks Mined</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Onboarding Flow Demo -->
+    <section class="py-24 bg-muted/30">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl sm:text-4xl font-bold text-foreground mb-6">
+                    User Onboarding Flow
+                </h2>
+                <p class="text-lg text-muted-foreground">
+                    Simple identity verification and DID generation process.
+                </p>
+            </div>
+            
+            <!-- Onboarding Steps -->
+            <div class="bg-card rounded-xl shadow-lg border border-border overflow-hidden">
+                <div class="p-8">
+                    <div class="flex items-center justify-between mb-8">
+                        <h3 class="text-xl font-semibold text-foreground">Create Your Migrant Tax Identity</h3>
+                        <span class="text-sm text-muted-foreground">Step 1 of 3</span>
+                    </div>
+                    
+                    <!-- Form mockup -->
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div>
+                            <h4 class="font-semibold text-foreground mb-4">Home Country Details</h4>
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-foreground mb-2">Country</label>
+                                    <div class="w-full px-3 py-2 border border-border rounded-md bg-background text-foreground flex items-center">
+                                        <span class="mr-2">🇮🇳</span> India
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-foreground mb-2">PAN Number</label>
+                                    <input type="text" class="w-full px-3 py-2 border border-border rounded-md bg-background text-foreground" 
+                                           placeholder="ABCDE1234F" data-mock="true">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-foreground mb-2">Aadhaar Number</label>
+                                    <input type="text" class="w-full px-3 py-2 border border-border rounded-md bg-background text-foreground" 
+                                           placeholder="1234 5678 9012" data-mock="true">
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-foreground mb-4">Foreign Country Details</h4>
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-foreground mb-2">Country</label>
+                                    <div class="w-full px-3 py-2 border border-border rounded-md bg-background text-foreground flex items-center">
+                                        <span class="mr-2">🇩🇪</span> Germany
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-foreground mb-2">TIN (Tax ID Number)</label>
+                                    <input type="text" class="w-full px-3 py-2 border border-border rounded-md bg-background text-foreground" 
+                                           placeholder="12 345 678 901" data-mock="true">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-foreground mb-2">Work Permit Number</label>
+                                    <input type="text" class="w-full px-3 py-2 border border-border rounded-md bg-background text-foreground" 
+                                           placeholder="DE-WP-2024-123456" data-mock="true">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- DID Generation Preview -->
+                    <div class="mt-8 p-6 bg-muted/50 rounded-lg">
+                        <h4 class="font-semibold text-foreground mb-4 flex items-center">
+                            <i class="fas fa-fingerprint mr-2 text-primary"></i>
+                            Generated Migrant Tax Identity (MTI)
+                        </h4>
+                        <div class="bg-card p-4 rounded-lg border border-border font-mono text-sm">
+                            <div class="text-muted-foreground mb-1">DID:</div>
+                            <div class="text-foreground break-all">did:taxbridge:in-de:Qm7xRy2K8...nF4P2wX9</div>
+                            <div class="text-muted-foreground mb-1 mt-3">MTI:</div>
+                            <div class="text-foreground">MTI-DE-IN-2024-5847</div>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between mt-8">
+                        <button class="px-6 py-2 border border-border text-muted-foreground rounded-md hover:bg-muted transition-colors">
+                            Back
+                        </button>
+                        <button class="px-6 py-2 bg-primary text-primary-foreground font-semibold rounded-md hover:bg-primary/90 transition-colors">
+                            Generate MTI & Continue
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Future Expansion -->
+    <section class="py-24 bg-card">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-3xl sm:text-4xl font-bold text-foreground mb-6">
+                    Scalable to 100+ Country Pairs
+                </h2>
+                <p class="text-lg text-muted-foreground">
+                    Our roadmap for global expansion and enhanced functionality.
+                </p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="bg-gradient-to-br from-chart-1/10 to-chart-1/5 p-6 rounded-xl border border-chart-1/20">
+                    <div class="w-12 h-12 bg-chart-1/20 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-map text-chart-1"></i>
+                    </div>
+                    <h3 class="font-semibold text-foreground mb-2">GCC Corridor</h3>
+                    <p class="text-sm text-muted-foreground">Add GCC–India corridor for migrant labor taxation</p>
+                    <div class="mt-4">
+                        <span class="inline-flex items-center px-2 py-1 rounded-full text-xs bg-chart-1/10 text-chart-1">
+                            Q2 2025
+                        </span>
+                    </div>
+                </div>
+                <div class="bg-gradient-to-br from-chart-2/10 to-chart-2/5 p-6 rounded-xl border border-chart-2/20">
+                    <div class="w-12 h-12 bg-chart-2/20 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-cogs text-chart-2"></i>
+                    </div>
+                    <h3 class="font-semibold text-foreground mb-2">Smart Modules</h3>
+                    <p class="text-sm text-muted-foreground">Integrate more DTAAs as smart contract modules</p>
+                    <div class="mt-4">
+                        <span class="inline-flex items-center px-2 py-1 rounded-full text-xs bg-chart-2/10 text-chart-2">
+                            Q3 2025
+                        </span>
+                    </div>
+                </div>
+                <div class="bg-gradient-to-br from-chart-3/10 to-chart-3/5 p-6 rounded-xl border border-chart-3/20">
+                    <div class="w-12 h-12 bg-chart-3/20 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-users text-chart-3"></i>
+                    </div>
+                    <h3 class="font-semibold text-foreground mb-2">API Layer</h3>
+                    <p class="text-sm text-muted-foreground">Launch API for certified tax advisors globally</p>
+                    <div class="mt-4">
+                        <span class="inline-flex items-center px-2 py-1 rounded-full text-xs bg-chart-3/10 text-chart-3">
+                            Q4 2025
+                        </span>
+                    </div>
+                </div>
+                <div class="bg-gradient-to-br from-chart-4/10 to-chart-4/5 p-6 rounded-xl border border-chart-4/20">
+                    <div class="w-12 h-12 bg-chart-4/20 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-wallet text-chart-4"></i>
+                    </div>
+                    <h3 class="font-semibold text-foreground mb-2">Auto Refunds</h3>
+                    <p class="text-sm text-muted-foreground">Enable automatic refunds via smart wallets</p>
+                    <div class="mt-4">
+                        <span class="inline-flex items-center px-2 py-1 rounded-full text-xs bg-chart-4/10 text-chart-4">
+                            2026
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Tools Section -->
+    <section class="py-24 bg-gradient-to-b from-background to-muted">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-3xl sm:text-4xl font-bold text-foreground mb-6">
+                    Interactive Tools & Resources
+                </h2>
+            </div>
+            <div class="grid lg:grid-cols-2 gap-8">
+                <!-- DTAA Checker Tool -->
+                <div class="bg-card rounded-xl shadow-sm border border-border p-8">
+                    <h3 class="text-xl font-semibold text-foreground mb-6 flex items-center">
+                        <i class="fas fa-search mr-3 text-primary"></i>
+                        DTAA Checker Tool
+                    </h3>
+                    <div class="space-y-4">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-foreground mb-2">From Country</label>
+                                <select class="w-full px-3 py-2 border border-border rounded-md bg-background text-foreground">
+                                    <option>🇮🇳 India</option>
+                                    <option>🇺🇸 United States</option>
+                                    <option>🇬🇧 United Kingdom</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-foreground mb-2">To Country</label>
+                                <select class="w-full px-3 py-2 border border-border rounded-md bg-background text-foreground">
+                                    <option>🇩🇪 Germany</option>
+                                    <option>🇫🇷 France</option>
+                                    <option>🇸🇬 Singapore</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button class="w-full px-4 py-3 bg-primary text-primary-foreground font-semibold rounded-md hover:bg-primary/90 transition-colors">
+                            Check Treaty Rules
+                        </button>
+                        <!-- Results mockup -->
+                        <div class="bg-muted/50 rounded-lg p-4 mt-4">
+                            <div class="flex items-center space-x-2 mb-2">
+                                <i class="fas fa-check-circle text-chart-2"></i>
+                                <span class="font-medium text-foreground">DTAA Available</span>
+                            </div>
+                            <div class="text-sm text-muted-foreground">
+                                Income tax credits: Up to 100% • Corporate tax: 15% withholding • Dividend tax: 10%
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Receipt Inbox Preview -->
+                <div class="bg-card rounded-xl shadow-sm border border-border p-8">
+                    <h3 class="text-xl font-semibold text-foreground mb-6 flex items-center">
+                        <i class="fas fa-inbox mr-3 text-secondary"></i>
+                        Receipt Inbox
+                    </h3>
+                    <div class="space-y-4">
+                        <!-- Receipt items -->
+                        <div class="flex items-center justify-between p-4 bg-muted/50 rounded-lg border border-border">
+                            <div class="flex items-center space-x-4">
+                                <div class="w-10 h-10 bg-chart-2/10 rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-file-alt text-chart-2"></i>
+                                </div>
+                                <div>
+                                    <div class="font-medium text-foreground">German Income Tax Q4</div>
+                                    <div class="text-sm text-muted-foreground">Verified • IPFS: Qm9vM...R7kL</div>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <div class="font-semibold text-chart-2">€1,250</div>
+                                <div class="text-xs text-muted-foreground">12/15/2024</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between p-4 bg-muted/50 rounded-lg border border-border">
+                            <div class="flex items-center space-x-4">
+                                <div class="w-10 h-10 bg-orange-100 rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-clock text-orange-600"></i>
+                                </div>
+                                <div>
+                                    <div class="font-medium text-foreground">Social Security Contrib.</div>
+                                    <div class="text-sm text-muted-foreground">Pending encryption</div>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <div class="font-semibold text-orange-600">€320</div>
+                                <div class="text-xs text-muted-foreground">12/20/2024</div>
+                            </div>
+                        </div>
+                        <button class="w-full px-4 py-2 text-sm text-primary border border-primary rounded-md hover:bg-primary/10 transition-colors">
+                            <i class="fas fa-plus mr-2"></i>Upload New Receipt
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-24 bg-gradient-to-r from-primary to-secondary">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl sm:text-4xl font-bold text-primary-foreground mb-6">
+                Ready to Transform Cross-Border Tax Settlement?
+            </h2>
+            <p class="text-lg text-primary-foreground/80 mb-8 max-w-2xl mx-auto">
+                Join the pilot program and be part of the future of transparent, automated tax credit settlements.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button class="px-8 py-4 bg-card text-primary font-semibold rounded-lg hover:bg-card/90 transition-colors">
+                    <i class="fas fa-rocket mr-2"></i>
+                    Join Pilot Program
+                </button>
+                <button class="px-8 py-4 border border-primary-foreground/20 text-primary-foreground font-semibold rounded-lg hover:bg-primary-foreground/10 transition-colors">
+                    Download Whitepaper
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-card border-t border-border py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="col-span-2">
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
+                            <i class="fas fa-bridge text-primary-foreground text-sm"></i>
+                        </div>
+                        <span class="text-xl font-bold text-foreground">TaxBridge</span>
+                    </div>
+                    <p class="text-muted-foreground mb-4 max-w-md">
+                        Blockchain-powered cross-border tax credit settlement for transparent, fair global taxation.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-muted-foreground hover:text-foreground transition-colors">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                        <a href="#" class="text-muted-foreground hover:text-foreground transition-colors">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="text-muted-foreground hover:text-foreground transition-colors">
+                            <i class="fab fa-github"></i>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-foreground mb-4">Product</h4>
+                    <div class="space-y-2">
+                        <a href="#" class="block text-muted-foreground hover:text-foreground transition-colors">How It Works</a>
+                        <a href="#" class="block text-muted-foreground hover:text-foreground transition-colors">Technology</a>
+                        <a href="#" class="block text-muted-foreground hover:text-foreground transition-colors">Security</a>
+                        <a href="#" class="block text-muted-foreground hover:text-foreground transition-colors">Pilot Program</a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-foreground mb-4">Resources</h4>
+                    <div class="space-y-2">
+                        <a href="#" class="block text-muted-foreground hover:text-foreground transition-colors">Documentation</a>
+                        <a href="#" class="block text-muted-foreground hover:text-foreground transition-colors">API Reference</a>
+                        <a href="#" class="block text-muted-foreground hover:text-foreground transition-colors">Whitepaper</a>
+                        <a href="#" class="block text-muted-foreground hover:text-foreground transition-colors">Support</a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-border mt-12 pt-8 text-center text-muted-foreground">
+                <p>&copy; 2025 TaxBridge. Built for transparent, fair global taxation.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Tab switching functionality
+        (function() {
+            const userTab = document.getElementById('userTab');
+            const adminTab = document.getElementById('adminTab');
+            const userDashboard = document.getElementById('userDashboard');
+            const adminDashboard = document.getElementById('adminDashboard');
+
+            function switchToUser() {
+                userTab.className = "px-6 py-3 bg-primary text-primary-foreground rounded-md font-medium transition-colors";
+                adminTab.className = "px-6 py-3 text-muted-foreground hover:text-foreground font-medium transition-colors";
+                userDashboard.classList.remove('hidden');
+                adminDashboard.classList.add('hidden');
+            }
+
+            function switchToAdmin() {
+                adminTab.className = "px-6 py-3 bg-primary text-primary-foreground rounded-md font-medium transition-colors";
+                userTab.className = "px-6 py-3 text-muted-foreground hover:text-foreground font-medium transition-colors";
+                adminDashboard.classList.remove('hidden');
+                userDashboard.classList.add('hidden');
+            }
+
+            userTab.addEventListener('click', switchToUser);
+            adminTab.addEventListener('click', switchToAdmin);
+
+            // TODO: Implement React state management for tab switching in production
+            // TODO: Add proper routing for dashboard views
+            // TODO: Connect to blockchain APIs for real-time data
+        })();
+    </script>
+</body>
+</html>
